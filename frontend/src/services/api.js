@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://luct-report-app-backend-1.onrender.com/api',
+  baseURL: 'https://luct-report-app-backend-1.onrender.com/api', // ✅ UPDATED
   headers: { 
     'Content-Type': 'application/json',
   },
