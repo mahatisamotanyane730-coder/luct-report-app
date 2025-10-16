@@ -1,4 +1,3 @@
-// Dashboard.js - Updated Monitoring Tab
 import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar, Nav, Container, Form, Button, Alert, Card, Row, Col, Badge, Table } from 'react-bootstrap';
 import api from '../services/api';
@@ -8,7 +7,7 @@ import ReportList from './ReportList';
 import CourseManager from './CourseManager';
 import ClassManager from './ClassManager';
 
-const Dashboard = ({ user }) => {
+const Dashboard = ({ user, setUser }) => {
   const safeUser = user || { 
     id: '', 
     username: 'Unknown User', 
@@ -52,16 +51,15 @@ const Dashboard = ({ user }) => {
 
   const getRoleDisplay = (role) => {
     const roles = {
-      'student': 'Student 👨‍🎓',
-      'lecturer': 'Lecturer 👨‍🏫', 
-      'prl': 'PRL 🎯',
-      'pl': 'Program Leader 📊',
-      'fmg': 'Faculty Management 🏢'
+      'student': 'Student',
+      'lecturer': 'Lecturer', 
+      'prl': 'PRL',
+      'pl': 'Program Leader',
+      'fmg': 'Faculty Management'
     };
     return roles[role] || role;
   };
 
-  // Helper function to format date safely
   const formatDate = (dateString) => {
     if (!dateString) return 'No date';
     try {
@@ -72,7 +70,6 @@ const Dashboard = ({ user }) => {
     }
   };
 
-  // Calculate report statistics
   const getReportStats = () => {
     const total = reports.length;
     const pending = reports.filter(r => r.status === 'pending' || !r.status).length;
@@ -89,7 +86,6 @@ const Dashboard = ({ user }) => {
 
   const stats = getReportStats();
 
-  // Get reports by status for quick overview
   const getReportsByStatus = () => {
     const statusCounts = {};
     reports.forEach(report => {
@@ -101,19 +97,23 @@ const Dashboard = ({ user }) => {
 
   const statusCounts = getReportsByStatus();
 
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+    window.location.href = '/login';
+  };
+
   return (
-    <div className="dashboard-container">
+    <div className={`dashboard-container role-${safeUser.role}`}>
       <Navbar bg="dark" variant="dark" expand="lg" className="glass-card">
         <Container>
           <Navbar.Brand className="fw-bold">
-            🎓 LUCT Academic Portal
+            LUCT Academic Portal
           </Navbar.Brand>
           <Nav className="ms-auto">
-            <Nav.Link onClick={() => {
-              localStorage.removeItem('token');
-              window.location.href = '/login';
-            }} className="text-white">
-              <i className="fas fa-sign-out-alt me-1"></i>Logout
+            <Nav.Link onClick={handleLogout} className="text-white">
+              Logout
             </Nav.Link>
           </Nav>
         </Container>
@@ -127,8 +127,8 @@ const Dashboard = ({ user }) => {
               <h2 className="fw-bold mb-2">{getWelcomeMessage()}</h2>
               <p className="mb-0">
                 Welcome to the LUCT Academic Management System. 
-                You are logged in as <span className="role-badge">{getRoleDisplay(safeUser.role)}</span>
-                {safeUser.stream && <span className="role-badge ms-2">Stream: {safeUser.stream}</span>}
+                You are logged in as <span className="role-badge badge-glass">{getRoleDisplay(safeUser.role)}</span>
+                {safeUser.stream && <span className="role-badge badge-glass ms-2">Stream: {safeUser.stream}</span>}
               </p>
             </Col>
             <Col md={4} className="text-end">
@@ -145,10 +145,10 @@ const Dashboard = ({ user }) => {
             <Row>
               <Col md={8}>
                 <Form.Control
-                  placeholder="🔍 Search reports by week, status, or description..."
+                  placeholder="Search reports by week, status, or description..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="border-0 shadow-sm"
+                  className="form-control-glass border-0"
                 />
               </Col>
               <Col md={4} className="text-end">
@@ -166,7 +166,7 @@ const Dashboard = ({ user }) => {
 
         {message && (
           <Alert variant={message.includes('success') ? 'success' : 'danger'} dismissible onClose={() => setMessage('')}
-                 className="glass-card border-0">
+                 className="alert-glass border-0">
             {message}
           </Alert>
         )}
@@ -174,11 +174,11 @@ const Dashboard = ({ user }) => {
         {/* Tab System */}
         <div className="mb-4">
           <Nav variant="tabs" className="nav-tabs-custom" activeKey={activeTab} onSelect={setActiveTab}>
-            <Nav.Item><Nav.Link eventKey="reports">📋 Reports</Nav.Link></Nav.Item>
-            <Nav.Item><Nav.Link eventKey="monitoring">📊 Reports Overview</Nav.Link></Nav.Item>
-            <Nav.Item><Nav.Link eventKey="rating">⭐ Evaluation</Nav.Link></Nav.Item>
-            {['prl', 'pl'].includes(safeUser.role) && <Nav.Item><Nav.Link eventKey="courses">📚 Courses</Nav.Link></Nav.Item>}
-            {['prl', 'pl'].includes(safeUser.role) && <Nav.Item><Nav.Link eventKey="classes">🏫 Classes</Nav.Link></Nav.Item>}
+            <Nav.Item><Nav.Link eventKey="reports">Reports</Nav.Link></Nav.Item>
+            <Nav.Item><Nav.Link eventKey="monitoring">Reports Overview</Nav.Link></Nav.Item>
+            <Nav.Item><Nav.Link eventKey="rating">Evaluation</Nav.Link></Nav.Item>
+            {['prl', 'pl'].includes(safeUser.role) && <Nav.Item><Nav.Link eventKey="courses">Courses</Nav.Link></Nav.Item>}
+            {['prl', 'pl'].includes(safeUser.role) && <Nav.Item><Nav.Link eventKey="classes">Classes</Nav.Link></Nav.Item>}
           </Nav>
           
           <div className="border-0 p-4 glass-card mt-0">
@@ -188,7 +188,7 @@ const Dashboard = ({ user }) => {
                   <Card className="glass-card border-0 mb-4">
                     <Card.Header className="bg-transparent border-0">
                       <h5 className="mb-0">
-                        {safeUser.role === 'student' ? '📝 Submit Student Report' : 'Create New Report'}
+                        {safeUser.role === 'student' ? 'Submit Student Report' : 'Create New Report'}
                       </h5>
                     </Card.Header>
                     <Card.Body>
@@ -223,7 +223,7 @@ const Dashboard = ({ user }) => {
                       }}
                       disabled={reports.length === 0}
                     >
-                      📊 Generate Excel Report
+                      Generate Excel Report
                     </Button>
                   </Card.Header>
                   <Card.Body>
@@ -247,7 +247,7 @@ const Dashboard = ({ user }) => {
                 {/* Report Statistics */}
                 <Row className="mb-4">
                   <Col md={3}>
-                    <Card className="text-center">
+                    <Card className="stats-card text-center">
                       <Card.Body>
                         <h3 className="text-primary">{stats.total}</h3>
                         <p className="text-muted mb-0">Total Reports</p>
@@ -255,7 +255,7 @@ const Dashboard = ({ user }) => {
                     </Card>
                   </Col>
                   <Col md={3}>
-                    <Card className="text-center">
+                    <Card className="stats-card text-center">
                       <Card.Body>
                         <h3 className="text-warning">{stats.pending}</h3>
                         <p className="text-muted mb-0">Pending Review</p>
@@ -263,7 +263,7 @@ const Dashboard = ({ user }) => {
                     </Card>
                   </Col>
                   <Col md={3}>
-                    <Card className="text-center">
+                    <Card className="stats-card text-center">
                       <Card.Body>
                         <h3 className="text-success">{stats.completed}</h3>
                         <p className="text-muted mb-0">Completed</p>
@@ -271,7 +271,7 @@ const Dashboard = ({ user }) => {
                     </Card>
                   </Col>
                   <Col md={3}>
-                    <Card className="text-center">
+                    <Card className="stats-card text-center">
                       <Card.Body>
                         <h3 className="text-info">{stats.thisWeek}</h3>
                         <p className="text-muted mb-0">This Week</p>
@@ -283,7 +283,7 @@ const Dashboard = ({ user }) => {
                 {/* Status Breakdown */}
                 <Card className="glass-card border-0 mb-4">
                   <Card.Header className="bg-transparent border-0">
-                    <h5 className="mb-0">📈 Status Breakdown</h5>
+                    <h5 className="mb-0">Status Breakdown</h5>
                   </Card.Header>
                   <Card.Body>
                     <Row>
@@ -298,6 +298,7 @@ const Dashboard = ({ user }) => {
                                   ? 'warning' 
                                   : 'info'
                               }
+                              className="badge-glass"
                             >
                               {status}
                             </Badge>
@@ -312,7 +313,7 @@ const Dashboard = ({ user }) => {
                 {/* Reports Summary Table */}
                 <Card className="glass-card border-0">
                   <Card.Header className="bg-transparent border-0">
-                    <h5 className="mb-0">📋 Recent Reports</h5>
+                    <h5 className="mb-0">Recent Reports</h5>
                   </Card.Header>
                   <Card.Body>
                     {isLoading ? (
@@ -323,11 +324,11 @@ const Dashboard = ({ user }) => {
                         <p className="mt-2 text-muted">Loading reports...</p>
                       </div>
                     ) : reports.length === 0 ? (
-                      <Alert variant="info" className="text-center">
+                      <Alert variant="info" className="alert-glass text-center">
                         No reports found. Create your first report to see it here.
                       </Alert>
                     ) : (
-                      <Table responsive striped hover>
+                      <Table responsive striped hover className="table-custom">
                         <thead>
                           <tr>
                             <th>Week</th>
@@ -343,7 +344,7 @@ const Dashboard = ({ user }) => {
                             <tr key={report._id || report.id}>
                               <td>Week {report.week || 'N/A'}</td>
                               <td>
-                                <Badge bg="secondary">
+                                <Badge bg="secondary" className="badge-glass">
                                   {report.reportType || 'Weekly'}
                                 </Badge>
                               </td>
@@ -364,6 +365,7 @@ const Dashboard = ({ user }) => {
                                       ? 'warning' 
                                       : 'secondary'
                                   }
+                                  className="badge-glass"
                                 >
                                   {report.status || 'pending'}
                                 </Badge>
@@ -373,8 +375,8 @@ const Dashboard = ({ user }) => {
                                 <Button 
                                   variant="outline-primary" 
                                   size="sm"
+                                  className="btn-gradient"
                                   onClick={() => {
-                                    // View report details
                                     console.log('View report:', report);
                                     setMessage(`Viewing report for Week ${report.week}`);
                                   }}
@@ -393,39 +395,39 @@ const Dashboard = ({ user }) => {
                 {/* Quick Actions */}
                 <Card className="glass-card border-0 mt-4">
                   <Card.Header className="bg-transparent border-0">
-                    <h5 className="mb-0">🚀 Quick Actions</h5>
+                    <h5 className="mb-0">Quick Actions</h5>
                   </Card.Header>
                   <Card.Body>
                     <Row>
                       <Col md={4}>
                         <Button 
                           variant="outline-primary" 
-                          className="w-100 mb-2"
+                          className="btn-gradient w-100 mb-2"
                           onClick={fetchReports}
                         >
-                          🔄 Refresh Data
+                          Refresh Data
                         </Button>
                       </Col>
                       <Col md={4}>
                         <Button 
                           variant="outline-success" 
-                          className="w-100 mb-2"
+                          className="btn-gradient w-100 mb-2"
                           onClick={() => setActiveTab('reports')}
                         >
-                          📋 View All Reports
+                          View All Reports
                         </Button>
                       </Col>
                       <Col md={4}>
                         <Button 
                           variant="outline-info" 
-                          className="w-100 mb-2"
+                          className="btn-gradient w-100 mb-2"
                           onClick={() => {
                             if (['lecturer', 'pl', 'prl', 'student'].includes(safeUser.role)) {
                               setActiveTab('reports');
                             }
                           }}
                         >
-                          📝 Create New Report
+                          Create New Report
                         </Button>
                       </Col>
                     </Row>

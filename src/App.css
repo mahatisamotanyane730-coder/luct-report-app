@@ -1,3 +1,31 @@
+/* App.css - Complete Updated Version */
+/* Global Styles */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+}
+
 /* Glass morphism effects */
 .glass-card {
   background: rgba(255, 255, 255, 0.95);
@@ -208,18 +236,24 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 10px;
   backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  padding: 12px 16px;
+  font-size: 1rem;
 }
 
 .form-control-glass:focus {
   background: rgba(255, 255, 255, 0.95);
   border-color: #667eea;
   box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  outline: none;
 }
 
 /* Badges */
 .badge-glass {
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+  padding: 0.5em 0.8em;
 }
 
 /* Alerts */
@@ -228,6 +262,23 @@
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 10px;
+  border-left: 4px solid;
+}
+
+.alert-glass.alert-success {
+  border-left-color: #28a745;
+}
+
+.alert-glass.alert-danger {
+  border-left-color: #dc3545;
+}
+
+.alert-glass.alert-info {
+  border-left-color: #17a2b8;
+}
+
+.alert-glass.alert-warning {
+  border-left-color: #ffc107;
 }
 
 /* Rating stars */
@@ -276,8 +327,6 @@
 .role-fmg {
   background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
 }
-
-/* Add these styles to your existing App.css */
 
 /* Feedback Form Styles */
 .feedback-card {
@@ -403,20 +452,7 @@
   line-height: 1.5;
 }
 
-/* Responsive feedback form */
-@media (max-width: 768px) {
-  .feedback-card {
-    margin: 1rem 0;
-    padding: 1rem;
-  }
-  
-  .feedback-textarea {
-    font-size: 14px;
-  }
-}
-
 /* ===== ENHANCED DROPDOWN STYLES ===== */
-/* Enhanced Form Dropdown Styles - Added to existing styles */
 .form-dropdown-group {
   margin-bottom: 1.5rem;
 }
@@ -542,4 +578,191 @@
 /* Dropdown Focus States */
 .enhanced-select:focus {
   background-color: rgba(102, 126, 234, 0.08);
+}
+
+/* Footer Styles */
+footer {
+  background-color: #343a40 !important;
+  border-top: 1px solid #495057;
+  margin-top: auto;
+}
+
+footer h6 {
+  color: #f8f9fa;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+footer p {
+  color: #adb5bd;
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+}
+
+/* Dashboard Content Spacing */
+.dashboard-container .container {
+  padding-bottom: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .welcome-banner {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .welcome-banner h2 {
+    font-size: 1.5rem;
+  }
+  
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .stats-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .login-card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .form-row-2col {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  footer .text-md-end {
+    text-align: left !important;
+    margin-top: 1rem;
+  }
+  
+  .table-custom {
+    font-size: 0.875rem;
+  }
+  
+  .table-custom th,
+  .table-custom td {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+/* Loading States */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.loading-spinner .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Empty States */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Card Header Styles */
+.card-header-glass {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 15px 15px 0 0 !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.7);
+}
+
+/* Print Styles */
+@media print {
+  .glass-card {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .btn-gradient,
+  .nav-tabs-custom,
+  footer {
+    display: none !important;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .btn-gradient,
+  .stats-card,
+  .feedback-card,
+  .dropdown-container {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .glass-card {
+    border: 2px solid #000;
+    background: #fff;
+  }
+  
+  .btn-gradient {
+    background: #000;
+    color: #fff;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(45, 45, 45, 0.95);
+    color: #fff;
+  }
+  
+  .form-control-glass {
+    background: rgba(60, 60, 60, 0.9);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .table-custom {
+    background: #2d2d2d;
+    color: #fff;
+  }
+  
+  .table-custom thead {
+    background: #404040;
+  }
 }
